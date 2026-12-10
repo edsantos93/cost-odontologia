@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 import { join } from 'node:path';
 const root = 'dist-hostinger';
 const base = '/cost-odontologia';
+const version = process.env.GITHUB_SHA?.slice(0, 12) ?? 'preview';
 let routerOverrides = 0;
 function visit(dir) {
   for (const item of readdirSync(dir, { withFileTypes: true })) {
@@ -19,6 +20,10 @@ function visit(dir) {
       });
       // Vite's dynamic-import preload helper also prefixes its dependency paths.
       text = text.replace(/return"\/"\+([a-zA-Z_$][\w$]*)\}/g, `return"${base}/"+$1}`);
+      text = text.replace(/href:"\/"/g, `href:"${base}/"`);
+      // The preview rewrites compiled resources after Vite hashes them.
+      // Version their URLs so browsers never reuse a previous transformed build.
+      text = text.replace(/\.js(?=["'])/g, `.js?v=${version}`);
       if (item.name.endsWith('.html')) {
         text = text.replace(/href="\/"/g, `href="${base}/"`);
         text = text.replace('</head>', '<meta name="robots" content="noindex, nofollow" /></head>');

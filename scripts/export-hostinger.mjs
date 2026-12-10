@@ -3,10 +3,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const buildOutput = join(root, "dist", "client");
+const buildOutput = [join(root, ".output", "public"), join(root, "dist", "client")]
+  .find((directory) => existsSync(join(directory, "index.html")));
 const destination = join(root, "dist-hostinger");
 
-if (!existsSync(join(buildOutput, "index.html"))) {
+if (!buildOutput) {
   throw new Error("Build estático não encontrado. Execute vite build antes desta etapa.");
 }
 if (!existsSync(join(buildOutput, "obrigado", "index.html"))) {

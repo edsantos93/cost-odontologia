@@ -4,6 +4,7 @@ dist-hostinger/
 .output/
 .nitro/
 .tanstack/
+.wrangler/
 .env
 .env.*
 !.env.example

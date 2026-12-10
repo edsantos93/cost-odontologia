@@ -1,0 +1,156 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Cost Odontologia — Black & Gold Design System
+ * Premium dental clinic identity. All tokens defined here.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-champagne: var(--champagne);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-bone: var(--bone);
+
+  --font-display: "Playfair Display", "Georgia", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 40px -12px color-mix(in oklab, var(--ink) 22%, transparent);
+  --shadow-gold: 0 12px 40px -10px color-mix(in oklab, var(--gold) 35%, transparent);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Brand palette — black & gold */
+  --ink: oklch(0.14 0.01 60);          /* preto profundo */
+  --graphite: oklch(0.24 0.012 60);    /* grafite */
+  --gold: oklch(0.78 0.13 82);         /* dourado metálico */
+  --gold-soft: oklch(0.86 0.08 85);    /* dourado suave */
+  --champagne: oklch(0.93 0.04 85);    /* champagne */
+  --bone: oklch(0.975 0.012 80);       /* off-white quente */
+
+  --background: var(--bone);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--champagne);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.94 0.01 80);
+  --muted-foreground: oklch(0.45 0.01 60);
+  --accent: var(--gold-soft);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.9 0.012 80);
+  --input: oklch(0.9 0.012 80);
+  --ring: var(--gold);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.12 88), oklch(0.74 0.14 78));
+  --gradient-ink: linear-gradient(180deg, var(--ink), var(--graphite));
+}
+
+.dark {
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --card: var(--graphite);
+  --card-foreground: var(--bone);
+  --popover: var(--graphite);
+  --popover-foreground: var(--bone);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.28 0.012 60);
+  --secondary-foreground: var(--bone);
+  --muted: oklch(0.22 0.01 60);
+  --muted-foreground: oklch(0.7 0.02 80);
+  --accent: var(--gold);
+  --accent-foreground: var(--ink);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: var(--gold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility surface-ink {
+  background: var(--gradient-ink);
+  color: var(--bone);
+}
+
+@utility hairline-gold {
+  border: 1px solid color-mix(in oklab, var(--gold) 35%, transparent);
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@utility float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}

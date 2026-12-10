@@ -5,6 +5,7 @@ dist-hostinger/
 .nitro/
 .tanstack/
 .wrangler/
+pages-artifact/
 .env
 .env.*
 !.env.example
